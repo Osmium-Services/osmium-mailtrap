@@ -20,6 +20,7 @@ class MailtrapMailer implements PlainTextMailer
     private const LIVE_URL = 'https://send.api.mailtrap.io/api/send';
     private const SANDBOX_URL_TEMPLATE = 'https://sandbox.api.mailtrap.io/api/send/%s';
 
+    /** @param \stdClass $config */
     public function __construct(private object $config) {}
 
     /**
@@ -77,7 +78,7 @@ class MailtrapMailer implements PlainTextMailer
         ];
         $hasText = $textBody !== null;
         if ($hasText) $message['text'] = $textBody;
-        $payload = \json_encode($message);
+        $payload = \json_encode($message) ?: '';
 
         $ch = \curl_init($url);
         \curl_setopt_array($ch, [
